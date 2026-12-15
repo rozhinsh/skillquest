@@ -1,0 +1,17 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {lessons} from '../lib/lessons';
+type Progress=Record<string,{correct:number;attempts:number;due:number}>;
+export default function Home(){
+ const [progress,setProgress]=useState<Progress>({});const [ready,setReady]=useState(false);
+ const [track,setTrack]=useState('all');const [id,setId]=useState(lessons[0].id);const [choice,setChoice]=useState<number|null>(null);
+ useEffect(()=>{try{const raw=localStorage.getItem('sq-progress-v1');if(raw)setProgress(JSON.parse(raw));}catch{}setReady(true)},[]);
+ useEffect(()=>{if(ready)localStorage.setItem('sq-progress-v1',JSON.stringify(progress))},[progress,ready]);
+ const lesson=lessons.find(x=>x.id===id)!;
+ const xp=Object.values(progress).reduce((n,p)=>n+p.correct*10,0);
+ const total=Object.values(progress).reduce((n,p)=>n+p.attempts,0);
+ const mastered=lessons.filter(l=>(progress[l.id]?.correct??0)>0).length;
+ function next(t=track){const pool=lessons.filter(l=>t==='all'||l.track===t);const sorted=[...pool].sort((a,b)=>(progress[a.id]?.due??0)-(progress[b.id]?.due??0));setId(sorted[0].id);setChoice(null)}
+ function answer(i:number){if(choice!==null||!ready)return;setChoice(i);setProgress(p=>{const prev=p[id]??{correct:0,attempts:0,due:0};const ok=i===lesson.answer;return {...p,[id]:{correct:prev.correct+Number(ok),attempts:prev.attempts+1,due:Date.now()+(ok?86400000:60000)}}})}
+ return <div className="shell"><aside><div className="brand">✦ SkillQuest</div><small>مسیر یادگیری شخصی</small><nav>{[['all','مأموریت روزانه'],['js','JavaScript'],['english','English'],['react','React']].map(([key,label])=><button key={key} className={track===key?'active':''} onClick={()=>{setTrack(key);next(key)}}>{label}</button>)}</nav><div className="asideNote">هر روز یک قدم، هر قدم یک مهارت.</div></aside><main><header><span className="eyebrow">LEARN · PRACTICE · LEVEL UP</span><h1>ماجراجویی امروز</h1><p>یک مفهوم، یک سؤال، یک قدم به جلو.</p></header><section className="stats"><article><small>امتیاز تجربه</small><strong>{xp} XP</strong></article><article><small>سطح بازی</small><strong>{1+Math.floor(xp/100)}</strong></article><article><small>پاسخ درست حداقل یک بار</small><strong>{mastered}/{lessons.length}</strong></article></section><section className="card"><div className="cardTop"><span className="pill">{lesson.track.toUpperCase()}</span><span>{lesson.level}</span></div><h2>{lesson.title}</h2><p className="question" dir="auto">{lesson.question}</p>{lesson.code&&<pre dir="ltr"><code>{lesson.code}</code></pre>}<div className="options">{lesson.options.map((o,i)=><button dir="auto" key={i} disabled={choice!==null||!ready} className={choice===null?'':i===lesson.answer?'correct':i===choice?'wrong':''} onClick={()=>answer(i)}>{o}</button>)}</div>{choice!==null&&<div className="feedback" aria-live="polite"><b>{choice===lesson.answer?'آفرین، پاسخ درست است.':'این مفهوم نیاز به مرور دارد.'}</b><p dir="auto">{lesson.explanation}</p><a href={lesson.source} target="_blank" rel="noreferrer">منبع مطالعه ↗</a><button className="primary" onClick={()=>next()}>مرحله بعد ←</button></div>}</section><section className="card compact"><h2>پیشرفت من</h2><progress value={mastered} max={lessons.length}/><p>{total} پاسخ ثبت شده · پیشرفت فعلاً در همین مرورگر ذخیره می‌شود.</p></section></main></div>
+}
