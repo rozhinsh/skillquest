@@ -1,7 +1,14 @@
 # SkillQuest roadmap
 
-## 0.3.0
-19 practice questions, optional explanation before answering, browser speech synthesis for English questions, persistent dark mode and font scale, resume from next question on reload. Vercel deployment instructions and TypeScript configuration.
+## 0.4.0
+- 29 practice questions across seven tracks, including Next.js and State & Forms.
+- Separate assisted practice and independent accuracy; older attempts are not retroactively classified.
+- Increasing review intervals for independent correct answers; failed answers return sooner.
+- Listening mode hides the transcript; browser speech synthesis remains optional.
+- Validated JSON progress backup and explicit replacement on import.
+- GitHub Pages v0.3.0 deployment workflow confirmed successful.
 
 ## Pending
-Build and browser QA, diagnostic scoring, listening without transcript, speech assessment, import validation, code runner, cross-device sync and PWA. No live deployment confirmed. Practice metrics are not mastery scores.
+- Automated unit and browser tests, full diagnostic skill graph, richer lessons, code execution, PWA, authenticated cross-device sync and content import.
+- Review scheduling is a simple heuristic, not FSRS or a validated mastery assessment.
+- Static site has no backend; progress backup is manual. New deployment must be verified separately.
