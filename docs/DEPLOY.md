@@ -1,3 +1,9 @@
-# Deploy on Vercel Hobby
+# GitHub Pages deployment
 
-Sign in at https://vercel.com/new using the repository owner's GitHub account. Import rozhinsh/skillquest, choose Next.js, Node.js 22, root directory ./, and Deploy. No environment variables or database are needed for v0.3.0. Use the actual assigned HTTPS vercel.app URL. Keep the GitHub repository private; the deployed application itself may be public. Progress is browser-local and is not synchronized. Verify build logs and open the URL on both devices.
+The current client-only app supports static export. GitHub Free requires a public repository for Pages; paid eligible plans can use private repositories. Do not publish secrets or private information. Repository visibility has not been changed.
+
+In Settings > Pages, select GitHub Actions as the publishing source. Run Deploy SkillQuest from Actions. Check both jobs and the resulting deployment URL: https://rozhinsh.github.io/skillquest/
+
+Progress remains browser-local. Future server features require a separate backend. Build and live deployment must be verified.
+
+For other hosts, the static build output is out/ and the base path defaults to empty outside GitHub Actions.
