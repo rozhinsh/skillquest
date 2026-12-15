@@ -1,14 +1,11 @@
 # SkillQuest roadmap
 
-## 0.4.0
-- 29 practice questions across seven tracks, including Next.js and State & Forms.
-- Separate assisted practice and independent accuracy; older attempts are not retroactively classified.
-- Increasing review intervals for independent correct answers; failed answers return sooner.
-- Listening mode hides the transcript; browser speech synthesis remains optional.
-- Validated JSON progress backup and explicit replacement on import.
-- GitHub Pages v0.3.0 deployment workflow confirmed successful.
+## 0.5.0
+- Linux (9) and DevOps (6) starter exercises; 44 total questions.
+- Local NotebookLM audio library: multiple imports, IndexedDB storage, playback, speed, resume position and deletion.
+- No audio uploaded to the public repository. Browser storage may be cleared or evicted. Audio progress is separate from JSON quiz backup.
+- Generic Linux practice is independent of audio content until transcripts or source files are provided.
+- RTL Persian interface and LTR technical questions retained.
 
 ## Pending
-- Automated unit and browser tests, full diagnostic skill graph, richer lessons, code execution, PWA, authenticated cross-device sync and content import.
-- Review scheduling is a simple heuristic, not FSRS or a validated mastery assessment.
-- Static site has no backend; progress backup is manual. New deployment must be verified separately.
+Build and browser QA for this release, source-based audio quizzes, practical labs, richer curriculum, code runner, content imports, PWA, authenticated cross-device synchronization. Review scheduling remains a heuristic.
